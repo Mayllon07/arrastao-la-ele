@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Camisa São João Arrastão • Lá Ele!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Bandeirinhas (bunting flags) -->
+<div class="bunting">
+  <svg viewBox="0 0 400 36" preserveAspectRatio="none">
+    <path d="M0,0 L400,0" stroke="#3a3a3a" stroke-width="1"/>
+    <g>
+      <!-- flag triangles, colors alternating São João palette -->
+      <polygon points="0,2 24,2 12,28" fill="#FF4D4D"/>
+      <polygon points="24,2 48,2 36,28" fill="#FFD93D"/>
+      <polygon points="48,2 72,2 60,28" fill="#1FE864"/>
+      <polygon points="72,2 96,2 84,28" fill="#FF8A3D"/>
+      <polygon points="96,2 120,2 108,28" fill="#4DA8FF"/>
+      <polygon points="120,2 144,2 132,28" fill="#FF4D4D"/>
+      <polygon points="144,2 168,2 156,28" fill="#FFD93D"/>
+      <polygon points="168,2 192,2 180,28" fill="#1FE864"/>
+      <polygon points="192,2 216,2 204,28" fill="#FF8A3D"/>
+      <polygon points="216,2 240,2 228,28" fill="#4DA8FF"/>
+      <polygon points="240,2 264,2 252,28" fill="#FF4D4D"/>
+      <polygon points="264,2 288,2 276,28" fill="#FFD93D"/>
+      <polygon points="288,2 312,2 300,28" fill="#1FE864"/>
+      <polygon points="312,2 336,2 324,28" fill="#FF8A3D"/>
+      <polygon points="336,2 360,2 348,28" fill="#4DA8FF"/>
+      <polygon points="360,2 384,2 372,28" fill="#FF4D4D"/>
+      <polygon points="384,2 408,2 396,28" fill="#FFD93D"/>
+    </g>
+  </svg>
+</div>
+
+<div class="wrap">
+
+  <!-- HEADER / BRAND -->
+  <div class="brand">
+    <span class="kicker">🔥 vem aí 🔥</span>
+    <h1>São João<br>Arrastão</h1>
+    <div class="sub">★ Lá Ele! ★</div>
+  </div>
+
+  <!-- SHIRT IMAGE -->
+  <div class="shirt-card">
+    <div class="shirt-badge">★ Camisa Oficial</div>
+    <img src="camisa.jpg" alt="Camisa São João Arrastão - Lá Ele!">
+  </div>
+
+  <!-- PRICE -->
+  <div class="price-row">
+    <div>
+      <div class="price-label">Valor da camisa</div>
+      <div class="price-name">Lá Ele! • Edição São João</div>
+    </div>
+    <div class="price-value"><small>R$</small>20</div>
+  </div>
+
+  <!-- FORM -->
+  <div id="form-container">
+    <form id="order-form" novalidate>
+      <div class="form-title">
+        <span class="dot"></span>
+        <h2>Garanta a sua</h2>
+      </div>
+
+      <div class="error-msg" id="error-msg"></div>
+
+      <div class="field">
+        <label>Nome completo <span class="req">*</span></label>
+        <input type="text" id="nome" name="nome" placeholder="Como você se chama?" required autocomplete="name" maxlength="80">
+      </div>
+
+      <div class="field">
+        <label>Tamanho <span class="req">*</span></label>
+        <div class="size-grid" id="size-grid">
+          <div class="size-pill" data-size="P">P</div>
+          <div class="size-pill" data-size="M">M</div>
+          <div class="size-pill" data-size="G">G</div>
+          <div class="size-pill" data-size="GG">GG</div>
+          <div class="size-pill" data-size="XGG">XGG</div>
+        </div>
+        <input type="hidden" id="tamanho" name="tamanho" required>
+        <div class="help-text">Toque para selecionar</div>
+      </div>
+
+      <div class="field">
+        <label>WhatsApp <span class="req">*</span></label>
+        <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required inputmode="numeric" autocomplete="tel" maxlength="16">
+        <div class="help-text">Vamos te chamar pra confirmar o pedido</div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">
+        <span class="fire">🔥</span> Quero a minha! <span class="fire">🌽</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="foot">
+    <span class="city">Conceição do Almeida • BA</span>
+    São João 2026 • Modo passarinho ativado
+    <br>
+    <a href="#" class="admin-link" id="admin-link">⚙ Painel do organizador</a>
+  </div>
+
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-backdrop" id="admin-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2>Painel do organizador <span class="count" id="order-count">0</span></h2>
+      </div>
+      <button class="close-btn" id="close-admin">✕</button>
+    </div>
+
+    <!-- Password gate -->
+    <div class="modal-body" id="pwd-gate-body">
+      <div class="pwd-gate">
+        <p>🔒 Digite a senha para ver os pedidos</p>
+        <input type="password" id="pwd-input" placeholder="Senha" maxlength="20" autocomplete="off">
+        <div class="pwd-err" id="pwd-err"></div>
+        <button class="tool-btn" id="pwd-submit" style="margin-top: 4px;">Entrar</button>
+      </div>
+    </div>
+
+    <!-- Admin content (hidden until unlocked) -->
+    <div class="modal-body" id="admin-body" style="display: none;">
+      <div class="storage-mode" id="storage-mode-banner"></div>
+      <div class="stats">
+        <div class="stat">
+          <div class="label">Total de pedidos</div>
+          <div class="value" id="stat-total">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">A receber</div>
+          <div class="value" id="stat-money">R$ 0</div>
+        </div>
+        <div class="stat full">
+          <div class="label">Por tamanho</div>
+          <div class="size-breakdown" id="size-stats"></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="tool-btn" id="btn-csv">📥 Baixar CSV</button>
+        <button class="tool-btn" id="btn-refresh">🔄 Atualizar</button>
+        <button class="tool-btn danger" id="btn-clear">🗑 Limpar tudo</button>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="🔍 Buscar por nome ou WhatsApp..." autocomplete="off">
+        <div class="auto-refresh-note">⚡ Atualiza sozinho a cada 15s</div>
+      </div>
+
+      <div id="orders-list" class="orders">
+        <div class="loading">Carregando pedidos...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
